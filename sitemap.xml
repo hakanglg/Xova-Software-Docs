@@ -150,4 +150,22 @@
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
     </url>
+    <url>
+        <loc>https://xovasoftware.co/lumira/index.html</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://xovasoftware.co/lumira/privacy-policy.html</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://xovasoftware.co/lumira/terms-conditions.html</loc>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
 </urlset>
