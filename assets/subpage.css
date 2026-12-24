@@ -69,7 +69,7 @@
   .faq-item[open]::details-content { height: auto; }
 }
 
-.contact { padding-block: clamp(4rem, 8vw, 8rem) clamp(3rem, 5vw, 5rem); }
+.contact { padding: clamp(4rem, 8vw, 8rem) var(--gutter) clamp(3rem, 5vw, 5rem); }
 .contact .statement + p { margin-top: 1rem; }
 .contact .mail { margin-block: clamp(2rem, 5vw, 5rem) .6rem; font-size: calc(var(--page) / 12.6); }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 1.6rem; font-weight: 600; }
