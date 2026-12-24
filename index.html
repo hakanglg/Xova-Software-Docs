@@ -53,7 +53,15 @@
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/xova.css">
   <!-- The pinned stage needs script and some height. Without them the page stays a plain list. -->
-  <script>if (matchMedia('(min-height: 500px)').matches) document.documentElement.classList.remove('flat')</script>
+  <script>
+    if (matchMedia('(min-height: 500px)').matches) {
+      document.documentElement.classList.remove('flat');
+      /* The letters fill up while the page gets ready. Once per visit, and not for people who prefer less motion. */
+      let seen = false;
+      try { seen = sessionStorage.getItem('xova-ready'); } catch { /* sandboxed */ }
+      if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('loading');
+    }
+  </script>
   <script src="assets/stage.js" defer></script>
   <script src="assets/solos.js" defer></script>
   <script src="assets/xova.js" defer></script>
@@ -91,6 +99,48 @@
           <path transform="translate(1570.7 0)" d="M523 0L404 0L404-66.4C358.14-13.82 312.75 10.42 242.29 14.29C212.62 15.92 182.48 14.66 153.96 6.15C81.69-15.39 39.02-77.84 40.04-152.71C40.45-182.75 46.65-213.99 62.11-239.79C75.81-262.64 96.06-280.82 118.96-294.09C171.82-324.71 256.55-337.76 317.29-346.74C341.24-350.28 365.17-353.94 389.12-357.47C385.82-375.77 381.95-392.31 369.03-406.46C347.99-429.52 302.79-433.76 273.54-429.95C251.67-427.1 224.67-418.56 207.71-404.07C195.28-393.45 187.97-379.8 181.92-365.02L58.93-403.99C62.54-414.78 66.37-425.4 71.29-435.63C80.58-454.92 93.12-472.37 107.82-488.13C152.23-535.72 211.66-552.55 275.21-554.66C293.73-555.27 312.2-554.86 330.63-553.03C373.27-548.78 419.51-538.22 454.38-512.37C482.6-491.45 503.07-460.36 513.68-427.29C518.82-411.26 520.52-394.51 521.59-377.71C523-355.78 523-333.84 523-311.88ZM387.71-247.24C339.41-239.06 250.79-226.62 209.79-204.12C190.42-193.49 175.23-178.65 173.22-155.63C172.41-146.32 173.77-136.67 177.43-128.13C196.37-83.94 267.63-86.51 304.79-101.75C325.44-110.21 343.94-124.39 358.4-141.46C365.74-150.12 372.36-159.24 376.6-169.79C386.47-194.34 386.79-221.01 387.71-247.24Z"/>
           </svg>
         </h1>
+        <script>
+          /* The loading screen: the logo is the gauge. x, o, v and a fill up one after the other, as far as the page is ready. */
+          window.loader = (() => {
+            const root = document.documentElement, svg = document.querySelector('.box svg'), NS = 'http://www.w3.org/2000/svg';
+            if (!root.classList.contains('loading')) return null;
+            const add = (parent, name, attrs) => { const el = document.createElementNS(NS, name); for (const k in attrs) el.setAttribute(k, attrs[k]); return parent.appendChild(el); };
+            const ink = [...svg.querySelectorAll('path')].map((p, i) => {
+              const level = add(add(svg, 'clipPath', { id: 'ink' + i }), 'path', { d: 'M0 0' });
+              add(svg, 'path', { d: p.getAttribute('d'), transform: p.getAttribute('transform'), 'clip-path': 'url(#ink' + i + ')', class: 'ink' });
+              return level;
+            });
+            let goal = .12, shown = 0, last = 0, pace = 1.15, done = null, over = false;
+            const hurry = () => { pace = .3; }, inputs = ['wheel', 'touchstart', 'keydown'];
+            inputs.forEach(n => addEventListener(n, hurry, { passive: true }));
+            const limit = setTimeout(() => { goal = 1; }, 4500);
+            function end() {
+              if (over) return;
+              over = true;
+              clearTimeout(limit); clearTimeout(rescue);
+              inputs.forEach(n => removeEventListener(n, hurry));
+              root.classList.replace('loading', 'arriving');
+              setTimeout(() => root.classList.remove('arriving'), 600);
+              svg.querySelectorAll('.ink, clipPath').forEach(el => el.remove());
+              try { sessionStorage.setItem('xova-ready', 1); } catch { /* sandboxed */ }
+              done?.();
+            }
+            const rescue = setTimeout(end, 7000);
+            (function frame(now) {
+              if (over) return;
+              const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+              shown = Math.min(goal, shown + dt / pace);
+              ink.forEach((level, i) => {
+                const f = Math.min(1, Math.max(0, (shown - i * .2) / .4)), y = 25 - 590 * f * f * (3 - 2 * f), a = 26 * Math.sin(f * Math.PI);
+                let d = 'M-20 40';
+                for (let x = -20; x <= 620; x += 32) d += 'L' + x + ' ' + (y + a * Math.sin(x / 95 + now / 170 + i)).toFixed(1);
+                level.setAttribute('d', d + 'V40Z');
+              });
+              if (shown >= 1) end(); else requestAnimationFrame(frame);
+            })(performance.now());
+            return { to(v) { goal = Math.max(goal, v); }, then(f) { if (over) f(); else done = f; } };
+          })();
+        </script>
 
         <div class="panels" id="apps">
         <div class="panel intro is-on">

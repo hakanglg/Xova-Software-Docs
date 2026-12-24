@@ -52,19 +52,34 @@
     return out;
   }
   const DENSE = 720;
-  /* Points along an SVG path, seen from (x, y). */
+  /* Evenly spaced points on a closed line. Plain arithmetic: asking the browser for points on an SVG path froze the page for 150 ms. */
+  function even(line) {
+    const at = [0];
+    line.forEach((p, i) => { const q = line[(i + 1) % line.length]; at.push(at[i] + Math.hypot(q[0] - p[0], q[1] - p[1])); });
+    let n = 0;
+    return Array.from({ length: DENSE }, (_, i) => {
+      const s = at[line.length] * i / DENSE;
+      while (at[n + 1] < s) n++;
+      const a = line[n], b = line[(n + 1) % line.length], f = (s - at[n]) / (at[n + 1] - at[n] || 1);
+      return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)];
+    });
+  }
+  /* The curves of an o (M, C and Z only), seen from (x, y). */
   function along(d, x = 0, y = 0) {
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', d);
-    const len = p.getTotalLength();
-    return Array.from({ length: DENSE }, (_, i) => { const q = p.getPointAtLength(len * i / DENSE); return [q.x - x, q.y - y]; });
+    const v = d.match(/-?[\d.]+/g).map(Number), line = [];
+    for (let i = 0; i + 7 < v.length; i += 6) for (let n = 0; n < 48; n++) {
+      const t = n / 48, u = 1 - t, A = u ** 3, B = 3 * u * u * t, C = 3 * u * t * t, D = t ** 3;
+      line.push([A * v[i] + B * v[i + 2] + C * v[i + 4] + D * v[i + 6] - x, A * v[i + 1] + B * v[i + 3] + C * v[i + 5] + D * v[i + 7] - y]);
+    }
+    return even(line);
   }
   /* An ellipse for n = 2. The larger n is, the squarer it gets. */
   const oval = (a, b, n) => Array.from({ length: DENSE }, (_, i) => {
     const s = Math.sin(i / DENSE * TAU), c = -Math.cos(i / DENSE * TAU);
     return [a * Math.sign(s) * Math.abs(s) ** (2 / n), b * Math.sign(c) * Math.abs(c) ** (2 / n)];
   });
-  const card = (a, b, r) => along(`M0 ${-b}H${a - r}A${r} ${r} 0 0 1 ${a} ${r - b}V${b - r}A${r} ${r} 0 0 1 ${a - r} ${b}H${r - a}A${r} ${r} 0 0 1 ${-a} ${b - r}V${r - b}A${r} ${r} 0 0 1 ${r - a} ${-b}Z`);
+  const card = (a, b, r) => even([[0, -b], ...[[a - r, r - b, -1], [a - r, b - r, 0], [r - a, b - r, 1], [r - a, r - b, 2]].flatMap(([x, y, q]) =>
+    Array.from({ length: 33 }, (_, i) => { const w = (q + i / 32) * Math.PI / 2; return [x + r * Math.cos(w), y + r * Math.sin(w)]; }))]);
   const melt = ([a, b], t) => a.map((v, i) => lerp(v, b[i], t));
 
   /* The same jump the letters make on the stage: [height, squash, spin], each as a share, for h from 0 to 1. */
@@ -400,15 +415,21 @@
     canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
     link.addEventListener('focus', () => { if (zoom > .02) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + STOPS[0] * H, behavior: 'instant' }); } });
 
-    let loaded = false;
+    let loaded = null;
+    const load = () => (loaded ??= shots.map(i => { i.loading = 'eager'; return i.decode ? i.decode().then(wake, () => {}) : Promise.resolve(); }));
     return {
       el,
       ahead: 1.5,
+      /* Everything the lens needs, before anybody gets here: at most one blue screen per frame, so nothing stutters. */
+      async prepare(step) {
+        let turn = Promise.resolve();
+        await Promise.all(load().map((p, i) => p.then(() => (turn = turn.then(() => new Promise(requestAnimationFrame)).then(() => { if (w && !tints[i] && ready(i)) tints[i] = tint(i); step?.(); })))));
+      },
       /* The plain list stays for screen readers. It is just no stop for the keyboard while nobody can see it. */
       fit(on) { $('.strip', el).tabIndex = on ? -1 : 0; if (on) measure(); },
       words() { app = -1; roll = null; },
       frame(dt, r) {
-        if (!loaded) { loaded = true; shots.forEach(i => { i.loading = 'eager'; i.decode?.().then(wake, () => {}); }); }
+        load();
         if (!w) return false;
         /* The blue screens are made one by one before anybody sees them. */
         const next = zoom >= 1 ? shots.findIndex((_, i) => !tints[i] && ready(i)) : -1;
@@ -696,6 +717,7 @@
     addEventListener('scroll', wake, { passive: true });
     return {
       fit(v) { on = v; scenes.forEach(s => s.fit(on)); wake(); },
+      prepare(step) { return Promise.all(scenes.map(s => s.prepare?.(step))); },
       words() { scenes.forEach(s => s.words()); if (on) scenes.forEach(s => s.fit(on)); wake(); }
     };
   };

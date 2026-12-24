@@ -172,6 +172,21 @@
     if (live && i >= 0) requestAnimationFrame(() => go(i));
   }
 
+  /* Fonts, icons and app screens are made ready behind the loading screen, and quietly when there is none. */
+  async function ready(font) {
+    const loader = window.loader, icons = links.map(a => $('img', a)), all = 1 + icons.length + 10;
+    let n = 0;
+    const step = () => loader?.to(.2 + .8 * ++n / all);
+    if (loader) {
+      stage?.pause(true);
+      loader.then(() => stage?.pause($('.pause').getAttribute('aria-pressed') === 'true'));
+    }
+    await Promise.all([font, ...icons.map(i => (i.decode ? i.decode().catch(() => {}) : 0))].map(p => Promise.resolve(p).then(step)));
+    if (solos && !loader) await new Promise(r => (window.requestIdleCallback || setTimeout)(r));
+    await solos?.prepare(step);
+    loader?.to(1);
+  }
+
   translate();
   fit();
   arrive();
@@ -183,7 +198,8 @@
 
   if (able) {
     new ResizeObserver(() => { if (live) root.style.setProperty('--w', stage.measure() + 'px'); }).observe($('.box'));
-    document.fonts?.load('700 20px Manrope', 'aığşİ').then(() => { stage?.words(WORDS[lang]); solos?.words(); });
+    const font = document.fonts?.load('700 20px Manrope', 'aığşİ').then(() => { stage?.words(WORDS[lang]); solos?.words(); }, () => {});
+    ready(font);
 
     links.forEach((a, i) => {
       a.addEventListener('click', e => {

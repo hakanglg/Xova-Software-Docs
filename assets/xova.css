@@ -93,6 +93,14 @@ h1, h2, h3, .statement, .mail { font-weight: 800; letter-spacing: -.045em; text-
 .box svg { width: 100%; height: 100%; fill: #fff; }
 .live .box svg { opacity: 0; }
 
+/* ---------- Loading ----------
+   The logo stands where the stage will take it over. Until then nothing else is on screen, wherever the page is scrolled to. */
+.loading .stage { position: fixed; inset: 0 0 auto; z-index: 8; background: var(--blue); }
+.loading .box svg { opacity: 1; }
+.loading .box path:not(.ink, clipPath *) { fill-opacity: .26; }
+.loading :is(.stage > canvas, .bar, .panels, .dock) { opacity: 0; pointer-events: none; }
+.arriving :is(.bar, .panels, .dock) { transition-duration: .45s; }
+
 .panels { display: grid; padding-top: 1.1rem; }
 .panel {
   grid-area: 1 / 1;
