@@ -6,66 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kullanım Koşulları — Gece Vardiyası | Xova Software</title>
     <meta name="description" content="Hakan Gölge tarafından yayımlanan Gece Vardiyası oyununun kullanım koşulları">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#1B55EC">
+    <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/brand/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/xova.css">
     <link rel="stylesheet" href="../assets/subpage.css">
 </head>
 
 <body>
-    <div class="grain"></div>
-
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-inner">
-            <a href="../index.html" class="nav-logo">
-                <img src="../assets/xova_logo_transparent.png" alt="Xova Software">
-            </a>
-            <div class="nav-links">
-                <a href="../index.html">Ana Sayfa</a>
-                <a href="../index.html#apps">Uygulamalar</a>
-                <a href="../index.html#contact">İletişim</a>
-            </div>
-            <button class="mobile-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav">
-        <a href="../index.html">Ana Sayfa</a>
-        <a href="../index.html#apps">Uygulamalar</a>
-        <a href="../index.html#contact">İletişim</a>
-    </div>
-
-    <!-- Breadcrumb -->
-    <div class="breadcrumb">
-        <div class="breadcrumb-inner">
-            <a href="../index.html">Ana Sayfa</a>
-            <span class="breadcrumb-sep">/</span>
+    <header class="top">
+        <nav class="bar">
+            <a class="home" href="../index.html"><img src="../assets/brand/wordmark-white.svg" width="2094" height="570" alt="Xova Software"></a>
             <a href="../index.html#apps">Uygulamalar</a>
-            <span class="breadcrumb-sep">/</span>
-            <span>Kullanım Koşulları</span>
-        </div>
-    </div>
+            <a href="../index.html#contact">İletişim</a>
+        </nav>
 
-    <!-- Page Hero -->
-    <section class="page-hero">
-        <div class="page-hero-inner">
-            <div class="page-hero-icon">
-                <img src="../assets/gecevardiyasi.png" alt="Gece Vardiyası">
-            </div>
-            <div>
-                <div class="page-hero-label">HUKUKİ</div>
-                <h1>Kullanım <em>Koşulları</em></h1>
-                <p class="page-hero-desc">Gece Vardiyası (Hakan Gölge) oyununu oynamak için kısa ve net koşullar.</p>
-            </div>
+        <div class="page-hero">
+            <p class="product"><img src="../assets/web/gecevardiyasi.webp" width="256" height="256" alt="">Gece Vardiyası</p>
+            <h1>Kullanım Koşulları</h1>
+            <p class="page-hero-desc">Gece Vardiyası (Hakan Gölge) oyununu oynamak için kısa ve net koşullar.</p>
         </div>
-    </section>
+    </header>
 
-    <!-- Content -->
-    <div class="content-wrap">
+    <main class="content-wrap">
         <div class="legal-card">
             <h2>1. Genel Bakış</h2>
             <p>Bu koşullar, Hakan Gölge ("Hizmet Sağlayıcı") tarafından yayımlanan Gece Vardiyası oyunu ("Uygulama") için geçerlidir. Uygulamayı indirerek veya kullanarak bu koşulları kabul edersiniz. Uygulamanın, metinlerinin, görsellerinin, seslerinin ve markalarının izinsiz kopyalanması, değiştirilmesi veya tersine mühendisliği yasaktır. İlgili tüm fikri mülkiyet hakları Hizmet Sağlayıcı'ya aittir.</p>
@@ -98,30 +62,12 @@
             <h2>8. İletişim</h2>
             <p>Bu koşullarla ilgili sorularınız için <a href="mailto:xovasoftware@gmail.com">xovasoftware@gmail.com</a> adresine yazabilirsiniz.</p>
         </div>
-</div>
+    </main>
 
-    <!-- Footer -->
     <footer class="page-footer">
         <p>Yürürlük tarihi: 18 Kasım 2026 &middot; Gece Vardiyası, Hakan Gölge</p>
+        <p><a href="support.html">Destek</a> <a href="privacy-policy.html">Gizlilik</a> <a href="terms-conditions.html" aria-current="page">Koşullar</a></p>
     </footer>
-
-    <script>
-        // Mobile menu toggle
-        const mobileToggle = document.querySelector('.mobile-toggle');
-        const mobileNav = document.querySelector('.mobile-nav');
-
-        mobileToggle.addEventListener('click', () => {
-            mobileToggle.classList.toggle('active');
-            mobileNav.classList.toggle('active');
-        });
-
-        mobileNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileToggle.classList.remove('active');
-                mobileNav.classList.remove('active');
-            });
-        });
-    </script>
 </body>
 
 </html>

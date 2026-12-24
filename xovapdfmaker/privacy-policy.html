@@ -6,69 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — Xova PDF MAKER | Xova Software</title>
     <meta name="description" content="Privacy Policy for Xova PDF MAKER app by Hakan GOLGE">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#1B55EC">
+    <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/brand/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/xova.css">
     <link rel="stylesheet" href="../assets/subpage.css">
 </head>
 
 <body>
-    <div class="grain"></div>
-
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-inner">
-            <a href="../index.html" class="nav-logo">
-                <img src="../assets/xova_logo_transparent.png" alt="Xova Software">
-            </a>
-            <div class="nav-links">
-                <a href="../index.html">Home</a>
-                <a href="../index.html#apps">Apps</a>
-                <a href="../index.html#contact">Contact</a>
-            </div>
-            <button class="mobile-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#apps">Apps</a>
-        <a href="../index.html#contact">Contact</a>
-    </div>
-
-    <!-- Breadcrumb -->
-    <div class="breadcrumb">
-        <div class="breadcrumb-inner">
-            <a href="../index.html">Home</a>
-            <span class="breadcrumb-sep">/</span>
+    <header class="top">
+        <nav class="bar">
+            <a class="home" href="../index.html"><img src="../assets/brand/wordmark-white.svg" width="2094" height="570" alt="Xova Software"></a>
             <a href="../index.html#apps">Apps</a>
-            <span class="breadcrumb-sep">/</span>
-            <span>Privacy Policy</span>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+
+        <div class="page-hero">
+            <p class="product"><img src="../assets/web/xovapdf.webp" width="256" height="256" alt="">XovaPDF</p>
+            <h1>Privacy Policy</h1>
+            <p class="page-hero-desc">How Xova PDF MAKER (by Hakan GOLGE) handles your data and privacy.</p>
         </div>
-    </div>
+    </header>
 
-    <!-- Page Hero -->
-    <section class="page-hero">
-        <div class="page-hero-inner">
-            <div class="page-hero-icon">
-                <img src="../assets/xovapdf.png" alt="Xova PDF MAKER">
-            </div>
-            <div>
-                <div class="page-hero-label">LEGAL</div>
-                <h1>Privacy <em>Policy</em></h1>
-                <p class="page-hero-desc">How Xova PDF MAKER (by Hakan GOLGE) handles your data and privacy.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Content -->
-    <div class="content-wrap">
-
+    <main class="content-wrap">
         <div class="legal-card">
             <h2>1. Overview</h2>
             <p>This privacy policy applies to the Xova PDF MAKER app (the "Application") created by Hakan GOLGE ("Service Provider") as an Ad Supported service. It is intended for use "AS IS".</p>
@@ -147,31 +108,12 @@
             <h2>10. Contact Us</h2>
             <p>If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at <a href="mailto:xovasoftware@gmail.com">xovasoftware@gmail.com</a>.</p>
         </div>
+    </main>
 
-    </div>
-
-    <!-- Footer -->
     <footer class="page-footer">
         <p>Effective Date: February 3, 2026 &middot; Xova PDF MAKER by Hakan GOLGE</p>
+        <p><a href="support.html">Support</a> <a href="privacy-policy.html" aria-current="page">Privacy</a> <a href="terms-conditions.html">Terms</a></p>
     </footer>
-
-    <script>
-        // Mobile menu toggle
-        const toggle = document.querySelector('.mobile-toggle');
-        const mobileNav = document.querySelector('.mobile-nav');
-
-        toggle.addEventListener('click', () => {
-            toggle.classList.toggle('active');
-            mobileNav.classList.toggle('active');
-        });
-
-        mobileNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                toggle.classList.remove('active');
-                mobileNav.classList.remove('active');
-            });
-        });
-    </script>
 </body>
 
 </html>

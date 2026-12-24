@@ -8,67 +8,31 @@
     <link rel="alternate" hreflang="tr" href="https://xovasoftware.co/gece-vardiyasi/privacy-policy.html">
     <link rel="alternate" hreflang="en" href="https://xovasoftware.co/gece-vardiyasi/privacy-policy-en.html">
     <meta name="description" content="Privacy policy for Gece Vardiyası, a game published by Hakan Gölge">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#1B55EC">
+    <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/brand/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/xova.css">
     <link rel="stylesheet" href="../assets/subpage.css">
 </head>
 
 <body>
-    <div class="grain"></div>
-
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-inner">
-            <a href="../index.html" class="nav-logo">
-                <img src="../assets/xova_logo_transparent.png" alt="Xova Software">
-            </a>
-            <div class="nav-links">
-                <a href="../index.html">Home</a>
-                <a href="../index.html#apps">Apps</a>
-                <a href="../index.html#contact">Contact</a>
-            </div>
-            <button class="mobile-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#apps">Apps</a>
-        <a href="../index.html#contact">Contact</a>
-    </div>
-
-    <!-- Breadcrumb -->
-    <div class="breadcrumb">
-        <div class="breadcrumb-inner">
-            <a href="../index.html">Home</a>
-            <span class="breadcrumb-sep">/</span>
+    <header class="top">
+        <nav class="bar">
+            <a class="home" href="../index.html"><img src="../assets/brand/wordmark-white.svg" width="2094" height="570" alt="Xova Software"></a>
             <a href="../index.html#apps">Apps</a>
-            <span class="breadcrumb-sep">/</span>
-            <span>Privacy Policy</span>
-        </div>
-    </div>
+            <a href="../index.html#contact">Contact</a>
+            <a href="privacy-policy.html" hreflang="tr" lang="tr">Türkçe</a>
+        </nav>
 
-    <!-- Page Hero -->
-    <section class="page-hero">
-        <div class="page-hero-inner">
-            <div class="page-hero-icon">
-                <img src="../assets/gecevardiyasi.png" alt="Gece Vardiyası">
-            </div>
-            <div>
-                <div class="page-hero-label">LEGAL</div>
-                <h1>Privacy <em>Policy</em></h1>
-                <p class="page-hero-desc">How Gece Vardiyası (Hakan Gölge) handles your data.</p>
-            </div>
+        <div class="page-hero">
+            <p class="product"><img src="../assets/web/gecevardiyasi.webp" width="256" height="256" alt="">Gece Vardiyası</p>
+            <h1>Privacy Policy</h1>
+            <p class="page-hero-desc">How Gece Vardiyası (Hakan Gölge) handles your data.</p>
         </div>
-    </section>
+    </header>
 
-    <!-- Content -->
-    <div class="content-wrap">
-        <p class="lang-switch"><a href="privacy-policy.html" hreflang="tr" lang="tr">Türkçe</a> · <strong>English</strong></p>
+    <main class="content-wrap">
         <div class="legal-card">
             <h2>1. Overview</h2>
             <p>This privacy policy applies to Gece Vardiyası (the "App"), a game published by Hakan Gölge (the "Service Provider"). The game is single-player, needs no account or sign-up, and shows no ads. The first chapter is free; the rest of the story can be unlocked with a one-time in-app purchase. Your progress, choices, language setting and unlock status are stored only on your device.</p>
@@ -109,30 +73,12 @@
             <h2>10. Contact</h2>
             <p>For questions about privacy or data use, write to <a href="mailto:xovasoftware@gmail.com">xovasoftware@gmail.com</a>.</p>
         </div>
-</div>
+    </main>
 
-    <!-- Footer -->
     <footer class="page-footer">
         <p>Last updated: 13 December 2026 &middot; Gece Vardiyası, Hakan Gölge</p>
+        <p><a href="support.html" hreflang="tr">Support</a> <a href="privacy-policy-en.html" aria-current="page">Privacy</a> <a href="terms-conditions.html" hreflang="tr">Terms</a></p>
     </footer>
-
-    <script>
-        // Mobile menu toggle
-        const mobileToggle = document.querySelector('.mobile-toggle');
-        const mobileNav = document.querySelector('.mobile-nav');
-
-        mobileToggle.addEventListener('click', () => {
-            mobileToggle.classList.toggle('active');
-            mobileNav.classList.toggle('active');
-        });
-
-        mobileNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileToggle.classList.remove('active');
-                mobileNav.classList.remove('active');
-            });
-        });
-    </script>
 </body>
 
 </html>

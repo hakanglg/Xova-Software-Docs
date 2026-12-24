@@ -6,69 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — Lumira | Xova Software</title>
     <meta name="description" content="Privacy Policy for the Lumira AI English speaking app by Hakan GOLGE">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#1B55EC">
+    <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/brand/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/xova.css">
     <link rel="stylesheet" href="../assets/subpage.css">
 </head>
 
 <body>
-    <div class="grain"></div>
-
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-inner">
-            <a href="../index.html" class="nav-logo">
-                <img src="../assets/xova_logo_transparent.png" alt="Xova Software">
-            </a>
-            <div class="nav-links">
-                <a href="../index.html">Home</a>
-                <a href="../index.html#apps">Apps</a>
-                <a href="../index.html#contact">Contact</a>
-            </div>
-            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav" id="mobileNav">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#apps">Apps</a>
-        <a href="../index.html#contact">Contact</a>
-    </div>
-
-    <!-- Breadcrumb -->
-    <div class="breadcrumb">
-        <div class="breadcrumb-inner">
-            <a href="../index.html">Home</a>
-            <span class="breadcrumb-sep">/</span>
+    <header class="top">
+        <nav class="bar">
+            <a class="home" href="../index.html"><img src="../assets/brand/wordmark-white.svg" width="2094" height="570" alt="Xova Software"></a>
             <a href="../index.html#apps">Apps</a>
-            <span class="breadcrumb-sep">/</span>
-            <span>Privacy Policy</span>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+
+        <div class="page-hero">
+            <p class="product"><img src="../assets/web/lumira.webp" width="256" height="256" alt="">Lumira AI</p>
+            <h1>Privacy Policy</h1>
+            <p class="page-hero-desc">How Lumira (by Hakan GOLGE) handles your data and privacy.</p>
         </div>
-    </div>
+    </header>
 
-    <!-- Page Hero -->
-    <section class="page-hero">
-        <div class="page-hero-inner">
-            <div class="page-hero-icon">
-                <img src="../assets/lumira.png" alt="Lumira">
-            </div>
-            <div>
-                <div class="page-hero-label">LEGAL</div>
-                <h1>Privacy <em>Policy</em></h1>
-                <p class="page-hero-desc">How Lumira (by Hakan GOLGE) handles your data and privacy.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Content -->
-    <div class="content-wrap">
-
+    <main class="content-wrap">
         <div class="legal-card">
             <h2>1. Overview</h2>
             <p>This privacy policy applies to the Lumira app (the "Application"), an AI-powered spoken-English practice app, created by Hakan GOLGE ("Service Provider"). Lumira lets you have real-time voice conversations with an AI tutor persona to practice speaking English. This policy explains what data the Application collects, how it is used, and the choices you have.</p>
@@ -164,31 +125,12 @@
             <h2>10. Contact Us</h2>
             <p>If you have any questions about this Privacy Policy or how your data is handled, contact the Service Provider at <a href="mailto:hakanglge1@gmail.com">hakanglge1@gmail.com</a>.</p>
         </div>
+    </main>
 
-        <!-- Footer -->
-        <footer class="page-footer">
-            <p>Effective Date: November 12, 2026 &middot; Lumira by Hakan GOLGE</p>
-        </footer>
-
-    </div>
-
-    <script>
-        // Mobile menu toggle
-        const mobileToggle = document.getElementById('mobileToggle');
-        const mobileNav = document.getElementById('mobileNav');
-
-        mobileToggle.addEventListener('click', () => {
-            mobileToggle.classList.toggle('active');
-            mobileNav.classList.toggle('active');
-        });
-
-        mobileNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileToggle.classList.remove('active');
-                mobileNav.classList.remove('active');
-            });
-        });
-    </script>
+    <footer class="page-footer">
+        <p>Effective Date: November 12, 2026 &middot; Lumira by Hakan GOLGE</p>
+        <p><a href="./">Support</a> <a href="privacy-policy.html" aria-current="page">Privacy</a> <a href="terms-conditions.html">Terms</a></p>
+    </footer>
 </body>
 
 </html>
