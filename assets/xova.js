@@ -82,7 +82,7 @@
     root.lang = lang;
     document.title = t.title;
     $('meta[name="description"]').content = t.description;
-    $('link[rel="canonical"]').href = 'https://xovasoftware.co/' + (lang === 'en' ? '' : '?lang=' + lang);
+    $('link[rel="canonical"]').href = 'https://xovaapps.com/' + (lang === 'en' ? '' : '?lang=' + lang);
     $$('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
     $$('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nLabel]));
     $$('[data-shot]').forEach(el => { el.alt = el.dataset.shot === 'Lumira AI' ? t.tutor : t.shot.replace('{}', el.dataset.shot); });
