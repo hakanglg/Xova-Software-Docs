@@ -25,56 +25,80 @@
         <div class="page-hero">
             <p class="product"><img src="../assets/web/pixivo-current.webp" width="256" height="256" alt="">Pixivo</p>
             <h1>Privacy Policy</h1>
-            <p class="page-hero-desc">How Pixivo handles your photos, face data, and privacy.</p>
+            <p class="page-hero-desc">How Pixivo handles your photos, videos, face data, and privacy.</p>
         </div>
     </header>
 
     <main class="content-wrap">
         <div class="legal-card">
             <h2>1. Overview</h2>
-            <p>Pixivo is an AI-powered photo enhancement application. We respect your privacy and limit data collection to what is strictly necessary for the service to function.</p>
+            <p>Pixivo edits photos and makes short videos with AI. This page explains which data the app uses, who receives it, how long it is kept and how you can delete it.</p>
         </div>
 
         <div class="legal-card">
-            <h2>2. Face Data Usage</h2>
+            <h2>2. Data We Process</h2>
+            <ul>
+                <li><strong>Photos and videos:</strong> the selfies, photos and video clips you add, and the photos and videos the app makes for you.</li>
+                <li><strong>Text you write:</strong> for example the description of a video you want to make.</li>
+                <li><strong>Account:</strong> a random user ID. You can use Pixivo as a guest without signing in. If you connect an Apple or Google account, we also store the email address that Apple or Google shares with us (with Apple, this can be a private relay address). Google also shares your name and profile picture.</li>
+                <li><strong>Purchases and coins:</strong> what you bought, your coin balance and which effects you used coins for. We never receive your card details; Apple or Google handles the payment.</li>
+                <li><strong>Device:</strong> an identifier of your device, so that free coins cannot be claimed again and again, and your language.</li>
+                <li><strong>Usage and diagnostics:</strong> which screens and effects are used, crash reports, performance data and, if you allow notifications, a notification token.</li>
+            </ul>
+        </div>
+
+        <div class="legal-card">
+            <h2>3. Face Data</h2>
             <div class="highlight">
                 <ul>
-                    <li>We do not collect biometric identifiers such as faceprints or facial recognition profiles.</li>
-                    <li>Photos you upload may contain faces; these are processed solely to enhance or restore the image.</li>
-                    <li>Processing is handled via secure HTTPS transmission to our third-party provider, <a href="https://replicate.com" target="_blank">Replicate</a>.</li>
-                    <li>Neither Pixivo nor Replicate store the images or extracted face data after processing.</li>
-                    <li>All temporary data is deleted from Replicate's servers immediately after the enhancement task completes.</li>
+                    <li>Your photos may contain faces. They are used to make the pictures and videos you ask for.</li>
+                    <li>We do not create faceprints or facial recognition profiles, and we do not use your photos to identify anyone.</li>
+                    <li>To frame a picture well, the app may look for the position of a face in a photo. This happens on your device.</li>
+                    <li>Your photos are sent to an AI provider only when you start an effect. Section 4 explains who receives them.</li>
                 </ul>
             </div>
         </div>
 
         <div class="legal-card">
-            <h2>3. Third-Party Processing</h2>
-            <p>We use Replicate for model-based image enhancement. Communication is encrypted using HTTPS/TLS. No other third parties receive your photos or face data.</p>
+            <h2>4. Who Receives Your Data</h2>
+            <ul>
+                <li><strong><a href="https://replicate.com" target="_blank">Replicate</a> (photo effects):</strong> receives the photos you choose and the instructions of the effect. Replicate deletes the input and output of these requests automatically after about one hour by default. See <a href="https://replicate.com/docs/topics/predictions/data-retention" target="_blank">Replicate's data retention page</a>.</li>
+                <li><strong><a href="https://higgsfield.ai" target="_blank">Higgsfield</a> (video effects):</strong> receives the photos and clips you choose and the instructions or text for the video. Higgsfield handles them under its own <a href="https://higgsfield.ai/privacy-policy" target="_blank">Privacy Policy</a>, which allows it to use uploaded content to improve its service and AI models. If you do not want this, do not use the video effects.</li>
+                <li><strong>Google Firebase:</strong> sign-in, database, storage of your photos and videos, notifications, usage statistics and crash reports.</li>
+                <li><strong>RevenueCat:</strong> manages purchases and receives your user ID and purchase history.</li>
+            </ul>
+            <p>We do not sell your data. We do not use your photos for advertising.</p>
         </div>
 
         <div class="legal-card">
-            <h2>4. Data Retention</h2>
+            <h2>5. Storage and Retention</h2>
             <ul>
-                <li><strong>Pixivo:</strong> 0 retention — no user photos are stored.</li>
-                <li><strong>Replicate:</strong> temporary retention during processing, automatic deletion after job completion.</li>
-                <li><strong>On your device:</strong> enhanced images are saved only if you choose to save or share them.</li>
+                <li><strong>Selfies you save to a person:</strong> stored in your account on Google Firebase until you delete the person or your account.</li>
+                <li><strong>Finished photos and the photos they were made from:</strong> may be stored in your account until you delete them or your account.</li>
+                <li><strong>Videos and the photos and clips they were made from:</strong> we keep your 10 most recent videos. Older ones are deleted automatically when you make new ones.</li>
+                <li><strong>On your device:</strong> the app keeps copies so that your creations open quickly. Photos and videos are added to your photo library only if you save them.</li>
             </ul>
         </div>
 
         <div class="legal-card">
-            <h2>5. Security</h2>
-            <p>All photo transmissions are encrypted using HTTPS/TLS. No analytics or marketing services receive identifiable face data. You can stop all processing by not uploading photos.</p>
+            <h2>6. Deleting Your Data</h2>
+            <p>You can delete single photos, videos and people in the app, or your whole account in the profile. Deleting your account removes your sign-in, your people and your creations. Remaining coins are lost.</p>
+            <p>Records without photos, such as which effect was used, when, how many coins it cost, and whether a device has already received free coins, may remain for accounting and to prevent misuse. If you want these or anything else removed, or if you cannot open the app, write to us at the address below.</p>
         </div>
 
         <div class="legal-card">
-            <h2>6. Contact</h2>
+            <h2>7. Security</h2>
+            <p>Data is encrypted while it is sent (HTTPS/TLS). Access rules let each account open only its own photos and videos.</p>
+        </div>
+
+        <div class="legal-card">
+            <h2>8. Contact</h2>
             <p>For privacy-related inquiries, contact <a href="mailto:xovasoftware@gmail.com">xovasoftware@gmail.com</a>.</p>
         </div>
     </main>
 
     <footer class="page-footer">
-        <p>Effective Date: Aug 9, 2025 &middot; Pixivo by Xova Software</p>
+        <p>Effective Date: Dec 26, 2026 &middot; Pixivo by Xova Software</p>
         <p><a href="support.html">Support</a> <a href="privacy-policy.html" aria-current="page">Privacy</a> <a href="terms-conditions.html">Terms</a></p>
     </footer>
 </body>
