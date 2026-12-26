@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setwise</title>
+<meta name="description" content="A workout shared from Setwise.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0F0F">
+<meta property="og:title" content="A workout shared from Setwise">
+<meta property="og:description" content="Open it in Setwise and add it to your own workouts.">
+<style>
+  :root { color-scheme: dark; --ground: #0E0F0F; --mat: #171818; --line: #2A2C2C;
+    --chalk: #F3F1EA; --soft: #B9B8B0; --dim: #93938C; --lime: #E2F163; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--ground); color: var(--chalk); min-height: 100dvh;
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: max(28px, env(safe-area-inset-top)) 20px 190px; }
+  main { max-width: 520px; margin: 0 auto; }
+  .from { color: var(--soft); }
+  h1 { font-size: clamp(34px, 10vw, 46px); line-height: 1.02; font-weight: 900;
+    font-stretch: expanded; letter-spacing: -.02em; margin: 6px 0 0; overflow-wrap: anywhere; }
+  .about { color: var(--soft); margin-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+  .facts { display: flex; gap: 32px; margin: 24px 0 8px; }
+  .facts b { display: block; font-size: 21px; font-weight: 800; }
+  .facts span { color: var(--dim); font-size: 14px; }
+  h2 { font-size: 19px; font-weight: 700; text-align: center; margin-top: 34px;
+    padding-bottom: 10px; overflow-wrap: anywhere; }
+  .bar { height: 6px; border-radius: 3px; background: linear-gradient(#D5D9DB, #6B7174); margin-bottom: 12px; }
+  li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; list-style: none; }
+  li b { font-weight: 600; overflow-wrap: anywhere; }
+  li span { color: var(--soft); text-align: right; flex: none; max-width: 45%; }
+  ul { padding: 0; }
+  footer { position: fixed; inset: auto 0 0; padding: 14px 20px max(18px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--ground) 22%); }
+  footer div { max-width: 520px; margin: 0 auto; display: grid; gap: 10px; padding-top: 18px; }
+  a { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 17px;
+    padding: 16px; border-radius: 999px; }
+  a:focus-visible { outline: 3px solid var(--chalk); outline-offset: 3px; }
+  .open { background: var(--lime); color: var(--ground); }
+  .get { background: #282A2A; color: var(--chalk); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="from" id="from"></p>
+  <h1 id="name">Setwise</h1>
+  <p class="about" id="about"></p>
+  <div class="facts" id="facts" hidden></div>
+  <div id="days"></div>
+</main>
+<footer><div>
+  <a class="open" id="open" hidden></a>
+  <a class="get" id="get" href="https://apps.apple.com/app/id6757760643"></a>
+</div></footer>
+<script>
+// Shows a workout shared from the Setwise app and hands it to the app.
+// The workout is in the part of the address after the #. Browsers do not
+// send that part, so the workout never reaches this server.
+// Format: lib/features/workouts/share/program_link.dart in the app.
+const TEXTS = {
+  en: ['Shared with you', 'Open in Setwise', 'Get Setwise from the App Store', 'Days', 'Exercises', 'Sets',
+       'This link is incomplete. Ask for it to be shared again.'],
+  tr: ['Seninle paylaşıldı', "Setwise'da aç", "Setwise'ı App Store'dan indir", 'Gün', 'Egzersiz', 'Set',
+       'Bu link eksik. Gönderen kişiden yeniden paylaşmasını iste.'],
+  de: ['Mit dir geteilt', 'In Setwise öffnen', 'Setwise im App Store laden', 'Tage', 'Übungen', 'Sätze',
+       'Dieser Link ist unvollständig. Bitte um eine neue Freigabe.'],
+  ja: ['共有されたワークアウト', 'Setwiseで開く', 'App StoreでSetwiseを入手', '日数', '種目', 'セット',
+       'このリンクは不完全です。もう一度共有してもらってください。'],
+  ko: ['나에게 공유됨', 'Setwise에서 열기', 'App Store에서 Setwise 받기', '일수', '운동', '세트',
+       '링크가 완전하지 않아요. 다시 공유해 달라고 요청하세요.'],
+};
+const lang = (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => TEXTS[l]) || 'en';
+const [from, open, get, days, exercises, sets, broken] = TEXTS[lang];
+const $ = id => document.getElementById(id);
+const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+document.documentElement.lang = lang;
+$('open').textContent = open;
+$('get').textContent = get;
+
+async function read(data) {
+  if (!/^[\w-]{1,12000}$/.test(data)) throw new Error('not a workout');
+  const packed = Uint8Array.from(atob(data.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const plain = new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  const program = JSON.parse(await new Response(plain).text());
+  if (program[0] !== 1) throw new Error('newer format');
+  return program;
+}
+
+const WORDS = { db: 'Dumbbell', bb: 'Barbell', kb: 'Kettlebell', ohp: 'Overhead Press', rdl: 'RDL', ez: 'EZ', trx: 'TRX' };
+const title = slug => slug.split('-').filter(Boolean).map(w => WORDS[w] || w[0].toUpperCase() + w.slice(1)).join(' ');
+const plan = groups => {
+  const same = [];
+  for (const [count, reps, , warmup] of groups) {
+    if (warmup) continue;
+    if (same.length && same.at(-1)[1] === reps) same.at(-1)[0] += count; else same.push([count, reps]);
+  }
+  return same.map(([count, reps]) => `${count} × ${reps}`).join(', ');
+};
+
+function show([, name, about, , , list]) {
+  document.title = `${name} · Setwise`;
+  $('name').textContent = name;
+  $('about').textContent = about;
+  const all = list.flatMap(day => day[2]);
+  const count = all.flatMap(e => e[1]).reduce((sum, group) => sum + group[0], 0);
+  $('facts').replaceChildren(...[[list.length, days], [all.length, exercises], [count, sets]].map(([n, label]) => {
+    const fact = document.createElement('div');
+    fact.append(make('b', n), make('span', label));
+    return fact;
+  }));
+  $('facts').hidden = false;
+  $('days').replaceChildren(...list.flatMap(([day, , items]) => {
+    const bar = make('div', ''), lines = document.createElement('ul');
+    bar.className = 'bar';
+    lines.append(...items.map(e => {
+      const line = document.createElement('li');
+      line.append(make('b', e.length === 2 ? title(e[0]) : e[0]), make('span', plan(e[1])));
+      return line;
+    }));
+    return [make('h2', day), bar, lines];
+  }));
+}
+
+async function start() {
+  const data = location.hash.slice(1);
+  $('from').textContent = data ? from : '';
+  $('open').hidden = !data;
+  if (!data) return;
+  $('open').href = `setwise://p/${data}`;
+  try {
+    show(await read(data));
+  } catch (e) {
+    // An old browser cannot unpack it, but the app still can.
+    if (typeof DecompressionStream !== 'undefined') {
+      $('about').textContent = broken;
+      $('open').hidden = true;
+    }
+  }
+}
+addEventListener('hashchange', start);
+start();
+</script>
+</body>
+</html>
